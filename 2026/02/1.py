@@ -1,5 +1,5 @@
-inFile = './2026/02/testinput4.txt'
-# inFile = './input.txt'
+# inFile = './2026/02/testinput4.txt'
+inFile = './input.txt'
 from enum import IntEnum
 
 
@@ -22,14 +22,11 @@ class Part2SortColour(IntEnum):
 def addColours(x,y):
      return ((5 - Colour[x].value + Colour[y].value  ) % 6 ) +1
 
-def calcMoves(moves):
-    distance = 0
-    current = 'r'
-    for move in inputValues:
-        distance += addColours(current, move)
-        current = move
-        # print(current, "  ", move, " ", distance)
+def calcMoves(moves: list):
+    distance = sum(addColours(inputValues[i],inputValues[i+1]) for i in range(len(inputValues)-1))
+
     return distance
+
     
 f = open(inFile, 'r')
 inputValues =  list(f.readline())
@@ -47,9 +44,10 @@ inputValues =  list(f.readline())
 # r    o  =   ((5 - 0 + 1) mod 6 ) + 1 = 4+1 = 5
 
 
+# Start at a red point
+inputValues.insert(0,'r')
 
 # Part 1
-
 print("Part 1 : ",calcMoves(inputValues))
 
 #Part 2
