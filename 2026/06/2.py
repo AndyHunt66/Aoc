@@ -41,7 +41,13 @@ grid = []
 # print(corners)
 # Corners: [753, 1437, 285, 1000]
 
-### Completely cheating here - cycle through the 4 corners until one gives us the same offset for the points 1,2 and 3
+### Completely cheating here - this won't work with other input values
+# cycle through the 4 corners until one gives us the same offset for the points 1,2 and 3
+# TODO: Improvements 
+# - only build the grid until you've got all 4 points (easy enough)
+# - rotate the 4 points and calculate the offset, instead of this cheaty hack
+# - Also I forgot to take into account flipping the grid instead of just rotating
+#    -- 'cos even this hacky cheat wouldn't work on some input values
 grid.append([1000])
 
 row = 0
