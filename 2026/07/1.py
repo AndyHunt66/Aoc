@@ -12,8 +12,8 @@ class Node:
       self.ycoord = None
       self.definition = None
     else:
-      for arg in args:
-         print(arg)
+      # for arg in args:
+      #    print(arg)
       self.data = args
       self.name = args[0]
       self.left = args[1]
@@ -21,8 +21,8 @@ class Node:
       self.xcoord = args[3]
       self.ycoord = args[4]
       self.definition = args[5]
-      for arg in args:
-        print(arg)
+      # for arg in args:
+      #   print(arg)
 
 
 def getChildren(parent: Node):
@@ -35,11 +35,44 @@ def getChildren(parent: Node):
       children.extend(getChildren(nodes[parent.right]))
       
    return children
-# inFile = './2026/07/testinput.txt'
-inFile = './07/input.txt'
+
+def parseTree(target: list):
+
+  todo = 1
+  done = 0
+  while todo != 0:
+    done = 0
+    todo = 0
+    for node in target:
+        if nodes[node].definition == "at":
+          done += 1
+          continue
+        if nodes[node].definition == "from":
+          if nodes[nodes[node].left].definition == "at":
+            nodes[node].xcoord = int(nodes[nodes[node].left].xcoord) + int(nodes[node].xcoord)
+            nodes[node].ycoord = int(nodes[nodes[node].left].ycoord) + int(nodes[node].ycoord)
+            nodes[node].definition = "at"
+            done += 1
+          else:
+            todo += 1
+        if nodes[node].definition == "between":
+          if nodes[nodes[node].left].definition == "at" \
+          and nodes[nodes[node].right].definition == "at":
+            nodes[node].xcoord = int((int(nodes[nodes[node].left].xcoord) + int(nodes[nodes[node].right].xcoord))/2)
+            nodes[node].ycoord = int((int(nodes[nodes[node].left].ycoord) + int(nodes[nodes[node].right].ycoord))/2)
+            done += 1
+            nodes[node].definition = "at"
+          else:
+            todo += 1
+    print("Todo {}".format(todo))
+    print("Done {}".format(done))
+   
+inFile = './2026/07/testinput.txt'
+inFile = './2026/07/input.txt'
 
 nodes = defaultdict(Node)
 
+xParents = None
     
 f = open(inFile, 'r')
 rows = [inputValues for inputValues in [line.strip() for line in f.readlines()]]
@@ -70,19 +103,55 @@ for row in rows:
     if match.group(2).strip() == "at":
         nodes[match.group(1)] = Node(match.group(1),None,None,match.group(4),match.group(5),"at")
     if match.group(2).strip() == "between":
-        nodes[match.group(1)] = Node(match.group(1),match.group(6),match.group(7),None,None,"between")
+        if match.group(6) == "X" or match.group(7) == "X":
+           xParents = Node(match.group(1),match.group(6),match.group(7),None,None,"between")
+        else:
+          nodes[match.group(1)] = Node(match.group(1),match.group(6),match.group(7),None,None,"between")
     if match.group(2).strip() == "":
         nodes[match.group(1)] = Node(match.group(1),match.group(14),None,int(match.group(8)),int(match.group(11)),"from")
     # break
 
-# for node in nodes:
-#   # print("{} {}".format(node.name,node.definition))
-#   print(type(nodes[node]))
-  # print(node)
-      
-importantNodes = defaultdict(Node)
 
-importantNodes["SHOVEL"] = nodes["SHOVEL"]
-tree = getChildren(nodes["SHOVEL"])
-print(tree)
-print(len(tree))
+#Part 1
+tree = []
+tree.append("SHOVEL")
+tree.extend( getChildren(nodes["SHOVEL"]))
+# print(tree)
+print("Tree length: {}".format(len(tree)))
+parseTree(tree)
+print("Shovel is at {},{}".format(nodes["SHOVEL"].xcoord,nodes["SHOVEL"].ycoord))
+
+
+# Part 2 - WIP
+# for node in nodes:
+#    if nodes[node].left == "X" \
+#    or nodes[node].right == "X":
+#       xParents = nodes[node]
+#       break
+
+# treeA = []
+# treeB = []
+# # In my input, the only line that has X in it is
+# #  <nodename1> is between nodename2 and X
+# # I don't know if it might be the other way around in other inputs 
+# if xParents.left != "X":
+#    treeA.append(xParents.left)
+# else:
+#    treeA.append(xParents.name)
+# if xParents.right != "X":
+#    treeB.append(xParents.right)
+# else:
+#    treeB.append(xParents.name)
+
+# treeB.extend( getChildren(nodes[treeB[0]]))
+# treeA.extend( getChildren(nodes[treeA[0]]))
+
+
+# print("Tree A length: {}".format(len(treeA)))
+# parseTree(treeA)
+# print("{} is at {},{}".format(nodes[treeA[0]],nodes[nodes[treeA[0]]].xcoord,nodes[nodes[treeA[0]]].ycoord))
+
+# print("Tree B length: {}".format(len(treeB)))
+# parseTree(treeB)
+# print("{} is at {},{}".format(nodes[treeB[0]],nodes[nodes[treeB[0]]].xcoord,nodes[nodes[treeB[0]]].ycoord))
+# # print("X is at {},{}".format(nodes["X"].xcoord,nodes["X"].ycoord))
