@@ -26,7 +26,7 @@ def pushButton(counter: int, button: list):
          return int(returnvalue)
 
 inFile = './2026/05/testinput.txt'
-inFile = './2026/05/input.txt'
+inFile = './05/input.txt'
     
 f = open(inFile, 'r')
 row = f.readline().strip()
@@ -61,18 +61,38 @@ for button in list(buttons.values()):
    print("{} {} {}".format(button[0],button[1],pushButton(0,button)))
    
 # exit()
-target=3
-while True:
+target=1
+# while True:
+while target <= 5: 
    print(target)
    counter0=0
-   for idx, button1 in enumerate(buttons.values()):
-      val0 = pushButton(counter0, button1)
-      if val0 == target:
-         targets[val0]= [button1]
+   for idx1, button1 in enumerate(buttons.values()):
+      val1 = pushButton(counter0, button1)
+      if val1 == target:
+         targets[val1]= [button1]
          target += 1
          break
+      else:
+         for idx2, button2 in enumerate(buttons.values()):
+            val2 = pushButton(val1,button2)
+            if val2 == target:
+               targets[val2]  = [button1,button2]
+               target += 1
+               break
+            else:
+               for idx3, button3 in enumerate(buttons.values()):
+                  val3 = pushButton(val2,button3)
+                  if val3 == target:
+                     targets[val3]  = [button1,button2,button3]
+                     target += 1
+                     break
+                  else:
+                     # targets[target] = ["X"]
+                     target += 1
+                     # break
+               
       # print(i)
-   break
+   # break
 
 for target in targets:
    print(target, targets[target])
