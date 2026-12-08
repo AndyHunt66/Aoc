@@ -6,9 +6,6 @@ f = open(inFile, 'r')
 rows = [inputValues for inputValues in [line.strip() for line in f.readlines()]]
 
 
-# Seed: cdnbhrvq
-# Password start: 1290
-# Password length: 16
 
 seed = list(rows[0][6:])
 pwdStart  = int(rows[1][16:])
