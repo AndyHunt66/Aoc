@@ -51,48 +51,35 @@ for idx, button in enumerate(row.split(' ')):
        continue
     buttons[idx] = ["append",button[1]]
 
-print(buttons)
+
+## Tests
+# print(buttons)
+# for button in list(buttons.values()):
+#    print("{} {} {}".format(button[0],button[1],pushButton(123,button)))
+#    print("{} {} {}".format(button[0],button[1],pushButton(0,button)))
 
 targets = {}
 targets[0]= []
-target = 1
-for button in list(buttons.values()):
-   print("{} {} {}".format(button[0],button[1],pushButton(123,button)))
-   print("{} {} {}".format(button[0],button[1],pushButton(0,button)))
    
-# exit()
-target=1
-# while True:
-while target <= 5: 
-   print(target)
+for idx1, button1 in enumerate(buttons.values()):
    counter0=0
-   for idx1, button1 in enumerate(buttons.values()):
-      val1 = pushButton(counter0, button1)
-      if val1 == target:
-         targets[val1]= [button1]
-         target += 1
-         break
-      else:
-         for idx2, button2 in enumerate(buttons.values()):
-            val2 = pushButton(val1,button2)
-            if val2 == target:
-               targets[val2]  = [button1,button2]
-               target += 1
-               break
-            else:
-               for idx3, button3 in enumerate(buttons.values()):
-                  val3 = pushButton(val2,button3)
-                  if val3 == target:
-                     targets[val3]  = [button1,button2,button3]
-                     target += 1
-                     break
-                  else:
-                     # targets[target] = ["X"]
-                     target += 1
-                     # break
-               
-      # print(i)
-   # break
+   val1 = pushButton(counter0, button1)
+   if val1 not in targets:
+      targets[val1]= [button1]
+   else:
+      for idx2, button2 in enumerate(buttons.values()):
+         val2 = pushButton(val1,button2)
+         if val2 not in targets:
+            targets[val2]  = [button1,button2]
+         else:
+            for idx3, button3 in enumerate(buttons.values()):
+               val3 = pushButton(val2,button3)
+               if val3 not in targets:
+                  targets[val3]  = [button1,button2,button3]
 
+answer = 0
 for target in targets:
    print(target, targets[target])
+   answer += target
+
+print("Answer: {}".format(answer))
