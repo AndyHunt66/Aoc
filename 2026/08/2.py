@@ -1,6 +1,6 @@
 from math import sqrt
 # inFile = './2026/08/testinput.txt'
-inFile = './08/input.txt'
+inFile = './2026/08/input.txt'
     
 f = open(inFile, 'r')
 rows = [inputValues for inputValues in [line.strip() for line in f.readlines()]]
@@ -22,10 +22,6 @@ normalLineLength = int(((numNormalIterations*numNormalIterations)+numNormalItera
 print("Normal Line length: {}".format(normalLineLength))
 previousLineLength = int((((numNormalIterations-1)*(numNormalIterations-1))+numNormalIterations-1)/2)+len(seed)
 print("Previouslinelen: {}".format(previousLineLength))
-
-
-reducedMaxLineLength = int((sqrt(1+(8*numNormalIterations)-1)/2)) * 2 
-print(reducedMaxLineLength)
 
 
 
@@ -52,13 +48,12 @@ while len(seed) < (numNormalIterations)*2:
     n += 1
 
 
-print("Seed Length: {}, Length of Line: {}, N: {}".format(len(seed),reducedMaxLineLength,n))
+print("Seed Length: {},  N: {}".format(len(seed),n))
 # print(''.join(seed))
 answer= seed[numNormalIterations-1:((numNormalIterations)*2)-1]
 # print(''.join(answer), len(answer))
 deltaPwdStart = previousLineLength-pwdStart
 # print("Delta: {}".format(deltaPwdStart))
-startOfPwd = normalLineLength-pwdStart
-# print("Start of pwd: {}".format(startOfPwd))
-answer = answer[deltaPwdStart:-1*(pwdLen)+deltaPwdStart:-1]
+
+answer = answer[deltaPwdStart:deltaPwdStart-pwdLen:-1]
 print("Answer: {}".format(''.join(answer)))
