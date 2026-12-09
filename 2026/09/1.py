@@ -1,6 +1,6 @@
 
 inFile = './2026/09/testinput.txt'
-inFile = './09/input.txt'
+inFile = './2026/09/input.txt'
 
 grid = []
 
@@ -36,11 +36,30 @@ def getNeighbourValues(x:int, y:int):
   return returnValue
 
 def checkPoint(x:int, y:int):
-  # if grid[x][y] == '.':
-  #   return grid[x][y]
+  if grid[x][y] != '.':
+    return grid[x][y]
   up,right,down,left = getNeighbourValues(x,y)
   print("Up: {}, Right: {}, Down: {}, Left: {}".format(up,right,down,left))
 
+  # Dead end?
+  if [up,right,down,left].count('#') > 2:
+    return '#'
+
+  if [up,right,down,left].count('#') == 2:
+    if up == '#' and right == '#':
+      return '7'
+    if up == '#' and down == '#':
+      return '-'
+    if up == '#' and left == '#':
+      return 'F'
+    if right == '#' and down == '#':
+      return 'J'
+    if right == '#' and left == '#':
+      return '|'
+    if down == '#' and left == '#':
+      return 'L'
+    
+  
 f = open(inFile, 'r')
 grid = [ list(row) for row in  [ line.strip() for line in f.readlines()]]
 
