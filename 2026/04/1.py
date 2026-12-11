@@ -18,6 +18,17 @@ def checkCode(x:list, barcode:list):
           return False
     return True
 
+def checkCode2(x:list, barcode:list):
+    checker = []
+    while len(checker) < len(barcode):
+       checker.extend(x)
+    for i in range(len(barcode)):
+       if barcode[i] == '?' or checker[i] == '?' or barcode[i] == checker[i]:
+          pass
+       else:
+          return False
+    return True
+
 def findCode(x: list, barcode:list):
   for length in range(1, len(barcode)+1):
     for sequence in product(x, repeat=length):
@@ -37,7 +48,7 @@ for code in input:
   for y in coulours:
       if code.count(y) > 0:
           colInBarcode.append(y)
-  print(colInBarcode,code)
+  # print(colInBarcode,code)
   if colInBarcode == []:
     cost += 1
   else:
@@ -52,5 +63,17 @@ print(cost)
 
 #part 2
 bigBar = []
-bigBar.extend(x for x in input)
+for x in input:
+  for y in x:
+     bigBar.extend(y)
 print(len(bigBar))
+# print(bigBar)
+for x in range(1,10000):
+   matches = checkCode2(bigBar[:x],bigBar)
+  #  matches =
+   if matches:
+      print(x)
+      # print(x,bigBar[:x],bigBar[x:x*2])
+  #  else:
+      # print(bigBar[:x],bigBar[x:x*2])
+# print(checkCode(bigBar[:4999],bigBar[5000:9999]))
