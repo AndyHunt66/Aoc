@@ -1,6 +1,6 @@
 from itertools import product
 
-inFile = './04/testinput.txt'
+# inFile = './04/testinput.txt'
 inFile = './04/input.txt'
 
 
@@ -68,7 +68,7 @@ for x in input:
      bigBar.extend(y)
 print(len(bigBar))
 # print(bigBar)
-for x in range(1,10000):
+for x in range(1,int(len(bigBar)/2)):
    matches = checkCode2(bigBar[:x],bigBar)
   #  matches =
    if matches:
