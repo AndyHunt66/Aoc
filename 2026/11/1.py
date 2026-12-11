@@ -2,7 +2,7 @@ import re
 from enum import Enum
 
 inFile = './11/testinput.txt'
-# inFile = './11/input.txt'
+inFile = './11/input.txt'
 
 class Opcode(Enum):
     ADD = 0
@@ -14,18 +14,18 @@ def tick(acc: int, opCode: int, operand1: int,subOpCode=0,  operand2=0):
     match opCode:
         case Opcode.ADD:
             if subOpCode == Opcode.SUB_LT:
-                if acc > operand2:
+                if acc >= operand2:
                     return acc
             if subOpCode == Opcode.SUB_MT:
-                if acc < operand2:
+                if acc <= operand2:
                     return acc 
             return acc + operand1
         case Opcode.SUB: 
             if subOpCode == Opcode.SUB_LT:
-                if acc > operand2:
+                if acc >= operand2:
                     return acc
             if subOpCode == Opcode.SUB_MT:
-                if acc < operand2:
+                if acc <= operand2:
                     return acc 
             return operand1 - acc
 
@@ -61,7 +61,6 @@ print(progLine)
 acc = 2026
 for line in program:
     acc = tick(acc,line[0],line[1],line[2],line[3])
-    print(acc)
 print(acc)
 # print(tick(200,Opcode.ADD,-5))
 # print(tick(200,Opcode.SUB,250,None,None))
