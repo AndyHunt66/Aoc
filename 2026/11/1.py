@@ -2,7 +2,7 @@ import re
 from enum import Enum
 
 inFile = './11/testinput.txt'
-inFile = './11/input.txt'
+#inFile = './11/input.txt'
 
 class Opcode(Enum):
     ADD = 0
@@ -29,8 +29,23 @@ def tick(acc: int, opCode: int, operand1: int,subOpCode=0,  operand2=0):
                     return acc 
             return operand1 - acc
 
-            
-    
+def backtick(acc: int, opCode: int, operand1: int,subOpCode=0,  operand2=0):
+    print(acc)
+    if opCode == Opcode.ADD:
+        if subOpCode == None:
+            return acc - operand1
+    if opCode == Opcode.SUB:
+        if subOpCode == None:
+            return acc + operand1
+        if subOpCode == Opcode.SUB_LT:
+          if operand1 - acc >= operand2:
+            return acc
+        if subOpCode == Opcode.SUB_MT:
+          if acc <= operand2:
+            return acc 
+    return operand1 - acc
+
+
 f = open(inFile, 'r')
 rows = [line.strip() for line in f.readlines()]
 print(rows[0])
@@ -67,3 +82,11 @@ print(acc)
 # print(tick(200,Opcode.ADD,-5,Opcode.SUB_MT,250))
 # print(tick(200,Opcode.SUB,250,Opcode.SUB_LT, 1000))
 
+# Part 2
+# Run backwards ???
+ranges =[]
+acc = 3545
+for line in program[::-1]:
+  print(line)
+  acc = backtick(acc,line[0],line[1],line[2],line[3])
+  print(acc)
